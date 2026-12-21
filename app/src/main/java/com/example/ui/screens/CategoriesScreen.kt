@@ -2,6 +2,7 @@ package com.example.ui.screens
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -43,11 +44,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.example.R
 import com.example.data.local.MedicineEntity
 import com.example.ui.components.MedicineListCard
 import com.example.ui.components.TouchSafeChip
@@ -115,6 +119,31 @@ fun CategoriesScreen(
             contentPadding = PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
+            item {
+                Surface(
+                    shape = RoundedCornerShape(18.dp),
+                    color = androidx.compose.ui.graphics.Color(0xFFEFF6FF),
+                    border = BorderStroke(1.dp, OutlineLight),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Row(
+                        modifier = Modifier.padding(14.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text("Healthcare Essentials", style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.ExtraBold), color = DeepNavy)
+                            Text("100% genuine medicines & wellness products", style = MaterialTheme.typography.bodySmall, color = NavyMuted)
+                        }
+                        Image(
+                            painter = painterResource(id = R.drawable.sticker_essentials),
+                            contentDescription = "Healthcare essentials",
+                            contentScale = ContentScale.Fit,
+                            modifier = Modifier.size(64.dp)
+                        )
+                    }
+                }
+            }
             // 4-column category grid rows matching the brief
             val rows = visibleCategories.chunked(4)
             items(rows) { rowItems ->

@@ -5,6 +5,7 @@ import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -49,10 +50,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.R
 import com.example.data.local.OrderEntity
 import com.example.data.local.WalletTransactionEntity
 import com.example.ui.components.TouchSafeChip
@@ -99,14 +103,21 @@ fun WalletScreen(
                     .background(Brush.linearGradient(listOf(DeepNavy, Color(0xFF283A73))))
                     .padding(20.dp)
             ) {
-                Column {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Icon(Icons.Rounded.AccountBalanceWallet, contentDescription = null, tint = Color(0xFFFDA4AF))
-                        Text("Available Balance", style = MaterialTheme.typography.labelLarge, color = Color.White.copy(alpha = 0.8f))
-                    }
-                    Spacer(Modifier.height(6.dp))
-                    Text("₹$balance", style = MaterialTheme.typography.displaySmall.copy(fontWeight = FontWeight.ExtraBold), color = Color.White)
-                    Spacer(Modifier.height(14.dp))
+                Box(modifier = Modifier.fillMaxWidth()) {
+                    Image(
+                        painter = painterResource(id = R.drawable.sticker_piggy_bank),
+                        contentDescription = "Wallet savings piggy bank",
+                        contentScale = ContentScale.Fit,
+                        modifier = Modifier.align(Alignment.TopEnd).size(96.dp)
+                    )
+                    Column {
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Icon(Icons.Rounded.AccountBalanceWallet, contentDescription = null, tint = Color(0xFFFDA4AF))
+                            Text("Available Balance", style = MaterialTheme.typography.labelLarge, color = Color.White.copy(alpha = 0.8f))
+                        }
+                        Spacer(Modifier.height(6.dp))
+                        Text("₹$balance", style = MaterialTheme.typography.displaySmall.copy(fontWeight = FontWeight.ExtraBold), color = Color.White)
+                        Spacer(Modifier.height(14.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         Surface(color = Color.White.copy(alpha = 0.14f), shape = RoundedCornerShape(12.dp)) {
                             Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) {
@@ -121,6 +132,7 @@ fun WalletScreen(
                             }
                         }
                     }
+                }
                 }
             }
         }
@@ -275,16 +287,24 @@ fun ReferScreen(
                     .background(Brush.linearGradient(listOf(CoralPrimary, Color(0xFFFF7588))))
                     .padding(20.dp)
             ) {
-                Column {
-                    Icon(Icons.Rounded.CardGiftcard, contentDescription = null, tint = Color.White, modifier = Modifier.size(36.dp))
-                    Spacer(Modifier.height(10.dp))
-                    Text("Refer & Earn ₹100", style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.ExtraBold), color = Color.White)
-                    Spacer(Modifier.height(4.dp))
-                    Text(
-                        "Share PremiumRx with family and friends. Both of you receive ₹100 wallet cashback on their first order.",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = Color.White.copy(alpha = 0.92f)
+                Box(modifier = Modifier.fillMaxWidth()) {
+                    Image(
+                        painter = painterResource(id = R.drawable.sticker_family_care),
+                        contentDescription = "Refer family and friends",
+                        contentScale = ContentScale.Fit,
+                        modifier = Modifier.align(Alignment.BottomEnd).size(104.dp)
                     )
+                    Column(modifier = Modifier.padding(end = 90.dp)) {
+                        Icon(Icons.Rounded.CardGiftcard, contentDescription = null, tint = Color.White, modifier = Modifier.size(36.dp))
+                        Spacer(Modifier.height(10.dp))
+                        Text("Refer & Earn ₹100", style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.ExtraBold), color = Color.White)
+                        Spacer(Modifier.height(4.dp))
+                        Text(
+                            "Share with family & friends. Both receive ₹100 wallet cashback on their first order.",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = Color.White.copy(alpha = 0.92f)
+                        )
+                    }
                 }
             }
         }
@@ -364,42 +384,50 @@ fun EdgeScreen(
                     .background(Brush.linearGradient(listOf(RoyalPurple, PurpleAccent)))
                     .padding(22.dp)
             ) {
-                Column {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Icon(Icons.Rounded.WorkspacePremium, contentDescription = null, tint = Color(0xFFFDE68A), modifier = Modifier.size(28.dp))
+                Box(modifier = Modifier.fillMaxWidth()) {
+                    Image(
+                        painter = painterResource(id = R.drawable.sticker_better_health),
+                        contentDescription = "Better health membership badge",
+                        contentScale = ContentScale.Fit,
+                        modifier = Modifier.align(Alignment.TopEnd).size(92.dp)
+                    )
+                    Column(modifier = Modifier.padding(end = 80.dp)) {
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Icon(Icons.Rounded.WorkspacePremium, contentDescription = null, tint = Color(0xFFFDE68A), modifier = Modifier.size(28.dp))
+                            Text(
+                                if (isEdgeMember) "ACTIVE MEMBER (DEMO)" else "MEDICARE+ EDGE",
+                                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                                color = Color(0xFFFDE68A)
+                            )
+                        }
+                        Spacer(Modifier.height(8.dp))
                         Text(
-                            if (isEdgeMember) "ACTIVE MEMBER (DEMO)" else "PREMIUMRX EDGE",
-                            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                            color = Color(0xFFFDE68A)
+                            "Care That Pays For Itself",
+                            style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.ExtraBold),
+                            color = Color.White
+                        )
+                        Spacer(Modifier.height(6.dp))
+                        Text(
+                            "Free express delivery on every order, 5% extra cashback, and priority pharmacist review.",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = Color.White.copy(alpha = 0.88f)
                         )
                     }
-                    Spacer(Modifier.height(8.dp))
+                }
+                Spacer(Modifier.height(16.dp))
+                Button(
+                    onClick = onToggleMembership,
+                    modifier = Modifier.fillMaxWidth().height(50.dp).testTag("toggle_edge_button"),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = if (isEdgeMember) EmeraldSavings else Color.White,
+                        contentColor = if (isEdgeMember) Color.White else RoyalPurple
+                    ),
+                    shape = RoundedCornerShape(14.dp)
+                ) {
                     Text(
-                        "Care That Pays For Itself",
-                        style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.ExtraBold),
-                        color = Color.White
+                        if (isEdgeMember) "Edge Active • Tap to Preview Off" else "Activate Edge Preview (₹199/3 mo Demo)",
+                        style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold)
                     )
-                    Spacer(Modifier.height(6.dp))
-                    Text(
-                        "Free express delivery on every order, 5% extra cashback, and priority pharmacist review.",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = Color.White.copy(alpha = 0.88f)
-                    )
-                    Spacer(Modifier.height(16.dp))
-                    Button(
-                        onClick = onToggleMembership,
-                        modifier = Modifier.fillMaxWidth().height(50.dp).testTag("toggle_edge_button"),
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = if (isEdgeMember) EmeraldSavings else Color.White,
-                            contentColor = if (isEdgeMember) Color.White else RoyalPurple
-                        ),
-                        shape = RoundedCornerShape(14.dp)
-                    ) {
-                        Text(
-                            if (isEdgeMember) "Edge Active • Tap to Preview Off" else "Activate Edge Preview (₹199/3 mo Demo)",
-                            style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold)
-                        )
-                    }
                 }
             }
         }

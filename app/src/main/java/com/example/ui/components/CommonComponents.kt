@@ -7,6 +7,7 @@ import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -54,13 +55,16 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.R
 import com.example.data.local.MedicineEntity
 import com.example.ui.model.CartSummary
 import com.example.ui.theme.AmberSoft
@@ -83,48 +87,22 @@ fun PremiumRxLogo(modifier: Modifier = Modifier, lightText: Boolean = false) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        Box(
+        Image(
+            painter = painterResource(id = R.drawable.img_app_logo),
+            contentDescription = "MediCare+ app logo",
+            contentScale = ContentScale.Fit,
             modifier = Modifier
-                .size(34.dp)
+                .size(38.dp)
                 .clip(RoundedCornerShape(10.dp))
-                .background(if (lightText) Color(0xFF1A243C) else DeepNavy),
-            contentAlignment = Alignment.Center
-        ) {
-            Canvas(modifier = Modifier.size(20.dp)) {
-                val w = size.width
-                val h = size.height
-                drawRoundRect(
-                    color = Color.White,
-                    topLeft = Offset(w * 0.36f, h * 0.08f),
-                    size = Size(w * 0.28f, h * 0.84f),
-                    cornerRadius = CornerRadius(4f, 4f)
-                )
-                drawRoundRect(
-                    color = Color.White,
-                    topLeft = Offset(w * 0.08f, h * 0.36f),
-                    size = Size(w * 0.84f, h * 0.28f),
-                    cornerRadius = CornerRadius(4f, 4f)
-                )
-                drawCircle(
-                    color = CoralPrimary,
-                    radius = w * 0.19f,
-                    center = Offset(w * 0.5f, h * 0.5f)
-                )
-                drawCircle(
-                    color = EmeraldBright,
-                    radius = w * 0.11f,
-                    center = Offset(w * 0.84f, h * 0.18f)
-                )
-            }
-        }
+        )
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
-                text = "Premium",
+                text = "Medi",
                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.ExtraBold),
                 color = if (lightText) Color.White else DeepNavy
             )
             Text(
-                text = "Rx",
+                text = "Care+",
                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.ExtraBold),
                 color = CoralPrimary
             )
@@ -140,25 +118,13 @@ fun MedicinePackArtwork(
     size: Dp = 72.dp,
 ) {
     val accent = Color(accentHex)
-    val darkerAccent = Color(
-        red = (accent.red * 0.68f).coerceIn(0f, 1f),
-        green = (accent.green * 0.68f).coerceIn(0f, 1f),
-        blue = (accent.blue * 0.68f).coerceIn(0f, 1f),
-        alpha = 1f
-    )
-    val lighterAccent = Color(
-        red = (accent.red + (1f - accent.red) * 0.35f).coerceIn(0f, 1f),
-        green = (accent.green + (1f - accent.green) * 0.35f).coerceIn(0f, 1f),
-        blue = (accent.blue + (1f - accent.blue) * 0.35f).coerceIn(0f, 1f),
-        alpha = 1f
-    )
-    val icon = when (dosageForm) {
-        "Device" -> Icons.Rounded.MonitorHeart
-        "Syrup" -> Icons.Rounded.LocalPharmacy
-        "Cream" -> Icons.Rounded.Sanitizer
-        "Drops" -> Icons.Rounded.WaterDrop
-        "Powder" -> Icons.Rounded.Vaccines
-        else -> Icons.Rounded.Medication
+    val stickerRes = when (dosageForm) {
+        "Tablets" -> R.drawable.sticker_capsule_tablet
+        "Capsules", "Syrup" -> R.drawable.sticker_med_bottle
+        "Device" -> R.drawable.sticker_heart_health
+        "Cream", "Drops" -> R.drawable.sticker_natural
+        "Powder" -> R.drawable.sticker_essentials
+        else -> R.drawable.sticker_capsule_tablet
     }
     Box(
         modifier = modifier
@@ -167,98 +133,36 @@ fun MedicinePackArtwork(
             .background(
                 Brush.radialGradient(
                     colors = listOf(
-                        accent.copy(alpha = 0.22f),
-                        accent.copy(alpha = 0.06f),
+                        accent.copy(alpha = 0.16f),
+                        accent.copy(alpha = 0.04f),
                         Color.White
                     )
                 )
             ),
         contentAlignment = Alignment.Center
     ) {
-        // 3D isometric box + soft studio ground shadow
-        Canvas(modifier = Modifier.size(size * 0.88f)) {
-            val w = this.size.width
-            val h = this.size.height
-
-            // Soft ground shadow oval
+        // Subtle 3D ground shadow beneath floating sticker
+        Canvas(modifier = Modifier.size(size * 0.85f)) {
             drawOval(
-                color = DeepNavy.copy(alpha = 0.14f),
-                topLeft = Offset(w * 0.14f, h * 0.78f),
-                size = Size(w * 0.72f, h * 0.14f)
-            )
-
-            // 3D Side depth face (left extruded bevel)
-            val leftFace = androidx.compose.ui.graphics.Path().apply {
-                moveTo(w * 0.16f, h * 0.26f)
-                lineTo(w * 0.30f, h * 0.18f)
-                lineTo(w * 0.30f, h * 0.74f)
-                lineTo(w * 0.16f, h * 0.82f)
-                close()
-            }
-            drawPath(path = leftFace, color = darkerAccent)
-
-            // 3D Top sunlit lid face
-            val topFace = androidx.compose.ui.graphics.Path().apply {
-                moveTo(w * 0.16f, h * 0.26f)
-                lineTo(w * 0.30f, h * 0.18f)
-                lineTo(w * 0.86f, h * 0.18f)
-                lineTo(w * 0.72f, h * 0.26f)
-                close()
-            }
-            drawPath(path = topFace, color = lighterAccent)
-
-            // 3D Front crisp glossy medicine box face
-            drawRoundRect(
-                brush = Brush.linearGradient(
-                    colors = listOf(Color.White, accent.copy(alpha = 0.10f))
-                ),
-                topLeft = Offset(w * 0.26f, h * 0.24f),
-                size = Size(w * 0.56f, h * 0.58f),
-                cornerRadius = CornerRadius(w * 0.08f, w * 0.08f)
-            )
-
-            // Accent color header band across the 3D box
-            drawRoundRect(
-                color = accent,
-                topLeft = Offset(w * 0.26f, h * 0.24f),
-                size = Size(w * 0.56f, h * 0.15f),
-                cornerRadius = CornerRadius(w * 0.06f, w * 0.06f)
-            )
-
-            // Glossy diagonal specular highlight
-            drawLine(
-                color = Color.White.copy(alpha = 0.65f),
-                start = Offset(w * 0.32f, h * 0.29f),
-                end = Offset(w * 0.64f, h * 0.29f),
-                strokeWidth = w * 0.03f,
-                cap = androidx.compose.ui.graphics.StrokeCap.Round
-            )
-            // Subtle bottom right rim accent
-            drawLine(
-                color = accent.copy(alpha = 0.45f),
-                start = Offset(w * 0.34f, h * 0.76f),
-                end = Offset(w * 0.74f, h * 0.76f),
-                strokeWidth = w * 0.035f,
-                cap = androidx.compose.ui.graphics.StrokeCap.Round
+                color = DeepNavy.copy(alpha = 0.12f),
+                topLeft = Offset(this.size.width * 0.16f, this.size.height * 0.84f),
+                size = Size(this.size.width * 0.68f, this.size.height * 0.10f)
             )
         }
-        // Floating centered dosage icon on front face
-        Icon(
-            imageVector = icon,
+        Image(
+            painter = painterResource(id = stickerRes),
             contentDescription = dosageForm,
-            tint = accent,
+            contentScale = ContentScale.Fit,
             modifier = Modifier
-                .padding(top = size * 0.12f, start = size * 0.06f)
-                .size(size * 0.32f)
+                .size(size * 0.88f)
+                .padding(bottom = 2.dp)
         )
         Box(
             modifier = Modifier
                 .align(Alignment.BottomEnd)
-                .padding(4.dp)
-                .clip(RoundedCornerShape(6.dp))
-                .background(
-                    Brush.horizontalGradient(listOf(accent, darkerAccent))
-                )
+                .padding(3.dp)
+                .clip(RoundedCornerShape(5.dp))
+                .background(accent.copy(alpha = 0.92f))
                 .padding(horizontal = 4.dp, vertical = 1.dp)
         ) {
             Text(
@@ -775,16 +679,16 @@ fun FloatingCartSavingsBar(
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Box(
                             modifier = Modifier
-                                .size(38.dp)
-                                .clip(CircleShape)
-                                .background(Color.White.copy(alpha = 0.2f)),
+                                .size(44.dp)
+                                .clip(RoundedCornerShape(12.dp))
+                                .background(Color.White),
                             contentAlignment = Alignment.Center
                         ) {
-                            Icon(
-                                Icons.Rounded.ShoppingBag,
+                            Image(
+                                painter = painterResource(id = R.drawable.sticker_med_cart),
                                 contentDescription = "Cart",
-                                tint = Color.White,
-                                modifier = Modifier.size(20.dp)
+                                contentScale = ContentScale.Fit,
+                                modifier = Modifier.size(38.dp)
                             )
                         }
                         Spacer(Modifier.width(10.dp))

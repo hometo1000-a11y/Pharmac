@@ -2,6 +2,7 @@ package com.example.ui.screens
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -51,7 +52,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
@@ -108,7 +111,12 @@ fun CartScreen(
             if (cartSummary.lines.isEmpty()) {
                 Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(24.dp)) {
-                        Icon(Icons.Rounded.ShoppingBag, contentDescription = null, tint = NavyMuted, modifier = Modifier.size(64.dp))
+                        Image(
+                            painter = painterResource(id = R.drawable.sticker_med_cart),
+                            contentDescription = "Empty cart",
+                            contentScale = ContentScale.Fit,
+                            modifier = Modifier.size(120.dp)
+                        )
                         Spacer(Modifier.height(10.dp))
                         Text("Your medicine cart is empty", style = MaterialTheme.typography.titleLarge, color = DeepNavy)
                         Text("Explore medicines or compare substitutes to start saving.", style = MaterialTheme.typography.bodyMedium, color = NavyMuted)
@@ -131,22 +139,30 @@ fun CartScreen(
                     item {
                         val progress = if (cartSummary.isEdgeMember) 1f else (cartSummary.totalSelling.toFloat() / cartSummary.freeDeliveryThreshold).coerceIn(0f, 1f)
                         Surface(color = EmeraldSoft, shape = RoundedCornerShape(16.dp), border = BorderStroke(1.dp, EmeraldBorder)) {
-                            Column(modifier = Modifier.padding(14.dp)) {
-                                Text(
-                                    if (cartSummary.remainingForFreeDelivery == 0)
-                                        "Free express delivery unlocked • Saving ₹${cartSummary.totalSavings}!"
-                                    else
-                                        "Add ₹${cartSummary.remainingForFreeDelivery} more for FREE delivery",
-                                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                                    color = EmeraldSavings
+                            Row(modifier = Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                                Image(
+                                    painter = painterResource(id = R.drawable.sticker_free_delivery),
+                                    contentDescription = "Free delivery",
+                                    contentScale = ContentScale.Fit,
+                                    modifier = Modifier.size(54.dp)
                                 )
-                                Spacer(Modifier.height(6.dp))
-                                LinearProgressIndicator(
-                                    progress = { progress },
-                                    modifier = Modifier.fillMaxWidth().height(6.dp).clip(CircleShape),
-                                    color = EmeraldSavings,
-                                    trackColor = Color.White
-                                )
+                                Column(modifier = Modifier.weight(1f)) {
+                                    Text(
+                                        if (cartSummary.remainingForFreeDelivery == 0)
+                                            "Free express delivery unlocked • Saving ₹${cartSummary.totalSavings}!"
+                                        else
+                                            "Add ₹${cartSummary.remainingForFreeDelivery} more for FREE delivery",
+                                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                                        color = EmeraldSavings
+                                    )
+                                    Spacer(Modifier.height(6.dp))
+                                    LinearProgressIndicator(
+                                        progress = { progress },
+                                        modifier = Modifier.fillMaxWidth().height(6.dp).clip(CircleShape),
+                                        color = EmeraldSavings,
+                                        trackColor = Color.White
+                                    )
+                                }
                             }
                         }
                     }
@@ -430,13 +446,13 @@ fun OrderSuccessScreen(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        Box(
-            modifier = Modifier.size(88.dp).clip(CircleShape).background(EmeraldSoft),
-            contentAlignment = Alignment.Center
-        ) {
-            Icon(Icons.Rounded.CheckCircle, contentDescription = "Order placed", tint = EmeraldSavings, modifier = Modifier.size(52.dp))
-        }
-        Spacer(Modifier.height(18.dp))
+        Image(
+            painter = painterResource(id = R.drawable.sticker_delivery_rider),
+            contentDescription = "Order on the way",
+            contentScale = ContentScale.Fit,
+            modifier = Modifier.size(148.dp)
+        )
+        Spacer(Modifier.height(12.dp))
         Text("Order Placed (Demo)!", style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.ExtraBold), color = DeepNavy)
         Spacer(Modifier.height(6.dp))
         Text("Order ID: $orderNumber", style = MaterialTheme.typography.titleMedium, color = CoralPrimary)

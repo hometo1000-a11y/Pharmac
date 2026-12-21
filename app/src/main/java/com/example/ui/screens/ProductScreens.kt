@@ -2,6 +2,7 @@ package com.example.ui.screens
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -15,6 +16,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
@@ -44,7 +46,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
@@ -235,6 +239,27 @@ fun ProductDetailScreen(
                                 style = MaterialTheme.typography.bodySmall,
                                 color = NavyMuted
                             )
+                            Spacer(Modifier.height(14.dp))
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                DetailTrustSticker(
+                                    stickerRes = R.drawable.sticker_genuine_badge,
+                                    label = "100% Genuine",
+                                    modifier = Modifier.weight(1f)
+                                )
+                                DetailTrustSticker(
+                                    stickerRes = R.drawable.sticker_health_shield,
+                                    label = "Quality Checked",
+                                    modifier = Modifier.weight(1f)
+                                )
+                                DetailTrustSticker(
+                                    stickerRes = R.drawable.sticker_fast_delivery,
+                                    label = "Express Drop",
+                                    modifier = Modifier.weight(1f)
+                                )
+                            }
                         }
                     }
                 }
@@ -400,6 +425,39 @@ fun ProductDetailScreen(
                     }
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun DetailTrustSticker(
+    stickerRes: Int,
+    label: String,
+    modifier: Modifier = Modifier,
+) {
+    Surface(
+        modifier = modifier,
+        shape = RoundedCornerShape(14.dp),
+        color = BackgroundWarm,
+        border = BorderStroke(1.dp, OutlineLight)
+    ) {
+        Column(
+            modifier = Modifier.padding(vertical = 8.dp, horizontal = 6.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+            Image(
+                painter = painterResource(stickerRes),
+                contentDescription = label,
+                modifier = Modifier.size(34.dp),
+                contentScale = ContentScale.Fit
+            )
+            Text(
+                text = label,
+                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
+                color = DeepNavy,
+                maxLines = 1
+            )
         }
     }
 }

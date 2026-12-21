@@ -127,6 +127,10 @@ fun HomeScreen(
     var showLocationSheet by remember { mutableStateOf(false) }
     var showProfileSheet by remember { mutableStateOf(false) }
     var showNotifSheet by remember { mutableStateOf(false) }
+    var showReminderSheet by remember { mutableStateOf(false) }
+    var savedReminders by remember {
+        mutableStateOf(listOf("Dolo-650 • 08:00 AM (Daily)", "Melmet SR 500 • 09:00 PM (After Dinner)"))
+    }
 
     val voiceLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.StartActivityForResult()
@@ -308,7 +312,7 @@ fun HomeScreen(
                 }
             }
 
-            // Hero Promotional Banner (3D elevated plinth)
+            // Hero Promotional Banner (3D elevated plinth with Doctor + 60% OFF stickers)
             item {
                 Spacer(Modifier.height(14.dp))
                 Box(
@@ -316,134 +320,157 @@ fun HomeScreen(
                         .fillMaxWidth()
                         .padding(horizontal = 16.dp)
                         .clip(RoundedCornerShape(22.dp))
-                        .background(CoralPrimary.copy(alpha = 0.22f))
+                        .background(CoralPrimary.copy(alpha = 0.24f))
                         .padding(bottom = 4.dp)
                 ) {
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(192.dp)
+                            .height(198.dp)
                             .clip(RoundedCornerShape(22.dp))
+                            .background(
+                                Brush.linearGradient(
+                                    colors = listOf(Color(0xFFFFF4F6), Color(0xFFFFE4EA), Color(0xFFEAF3FF))
+                                )
+                            )
                             .clickable(onClick = onOpenSubstitute)
                             .testTag("home_hero_banner")
                     ) {
-                    Image(
-                        painter = painterResource(id = R.drawable.img_hero_doctor),
-                        contentDescription = "Doctor recommending verified branded substitutes",
-                        contentScale = ContentScale.Crop,
-                        modifier = Modifier.fillMaxSize()
-                    )
-                    Box(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .background(
-                                Brush.horizontalGradient(
-                                    colors = listOf(
-                                        CoralSoft.copy(alpha = 0.96f),
-                                        CoralBlush.copy(alpha = 0.72f),
-                                        Color.Transparent
-                                    ),
-                                    startX = 0f,
-                                    endX = 680f
-                                )
-                            )
-                    )
-                    Column(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .padding(18.dp),
-                        verticalArrangement = Arrangement.SpaceBetween
-                    ) {
-                        Column(modifier = Modifier.fillMaxWidth(0.64f)) {
-                            Surface(
-                                color = DeepNavy,
-                                shape = RoundedCornerShape(999.dp)
-                            ) {
+                        Image(
+                            painter = painterResource(id = R.drawable.sticker_doctor),
+                            contentDescription = "Doctor recommending verified branded substitutes",
+                            contentScale = ContentScale.Fit,
+                            modifier = Modifier
+                                .align(Alignment.BottomEnd)
+                                .padding(end = 4.dp)
+                                .size(168.dp)
+                        )
+                        Image(
+                            painter = painterResource(id = R.drawable.sticker_discount_60),
+                            contentDescription = "Up to 60 percent off",
+                            contentScale = ContentScale.Fit,
+                            modifier = Modifier
+                                .align(Alignment.TopEnd)
+                                .padding(top = 6.dp, end = 10.dp)
+                                .size(74.dp)
+                        )
+                        Column(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .padding(18.dp),
+                            verticalArrangement = Arrangement.SpaceBetween
+                        ) {
+                            Column(modifier = Modifier.fillMaxWidth(0.58f)) {
+                                Surface(
+                                    color = DeepNavy,
+                                    shape = RoundedCornerShape(999.dp)
+                                ) {
+                                    Text(
+                                        text = stringResource(R.string.hero_badge),
+                                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
+                                        style = MaterialTheme.typography.labelSmall.copy(
+                                            fontWeight = FontWeight.Bold,
+                                            fontSize = 9.sp
+                                        ),
+                                        color = Color.White
+                                    )
+                                }
+                                Spacer(Modifier.height(8.dp))
                                 Text(
-                                    text = stringResource(R.string.hero_badge),
-                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
-                                    style = MaterialTheme.typography.labelSmall.copy(
-                                        fontWeight = FontWeight.Bold,
-                                        fontSize = 9.sp
+                                    text = stringResource(R.string.hero_title),
+                                    style = MaterialTheme.typography.headlineSmall.copy(
+                                        fontWeight = FontWeight.ExtraBold,
+                                        lineHeight = 24.sp
                                     ),
-                                    color = Color.White
+                                    color = DeepNavy
+                                )
+                                Spacer(Modifier.height(4.dp))
+                                Text(
+                                    text = "Save up to 60% with pharmacist-reviewed options.",
+                                    style = MaterialTheme.typography.bodySmall.copy(lineHeight = 16.sp),
+                                    color = NavyMuted
                                 )
                             }
-                            Spacer(Modifier.height(8.dp))
-                            Text(
-                                text = stringResource(R.string.hero_title),
-                                style = MaterialTheme.typography.headlineSmall.copy(
-                                    fontWeight = FontWeight.ExtraBold,
-                                    lineHeight = 24.sp
-                                ),
-                                color = DeepNavy
-                            )
-                            Spacer(Modifier.height(4.dp))
-                            Text(
-                                text = "Save up to 60% with pharmacist-reviewed options.",
-                                style = MaterialTheme.typography.bodySmall.copy(lineHeight = 16.sp),
-                                color = NavyMuted
-                            )
-                        }
-                        Button(
-                            onClick = onOpenSubstitute,
-                            modifier = Modifier
-                                .height(48.dp)
-                                .testTag("hero_compare_cta"),
-                            shape = RoundedCornerShape(12.dp),
-                            colors = ButtonDefaults.buttonColors(containerColor = CoralPrimary),
-                            contentPadding = PaddingValues(horizontal = 16.dp)
-                        ) {
-                            Text(
-                                stringResource(R.string.hero_cta),
-                                style = MaterialTheme.typography.labelLarge
-                            )
-                            Spacer(Modifier.width(6.dp))
-                            Icon(
-                                Icons.AutoMirrored.Rounded.ArrowForward,
-                                contentDescription = null,
-                                modifier = Modifier.size(16.dp)
-                            )
+                            Button(
+                                onClick = onOpenSubstitute,
+                                modifier = Modifier
+                                    .height(48.dp)
+                                    .testTag("hero_compare_cta"),
+                                shape = RoundedCornerShape(12.dp),
+                                colors = ButtonDefaults.buttonColors(containerColor = CoralPrimary),
+                                contentPadding = PaddingValues(horizontal = 16.dp)
+                            ) {
+                                Text(
+                                    stringResource(R.string.hero_cta),
+                                    style = MaterialTheme.typography.labelLarge
+                                )
+                                Spacer(Modifier.width(6.dp))
+                                Icon(
+                                    Icons.AutoMirrored.Rounded.ArrowForward,
+                                    contentDescription = null,
+                                    modifier = Modifier.size(16.dp)
+                                )
+                            }
                         }
                     }
                 }
-                }
             }
 
-            // Quick Actions: Upload Prescription & Order Via Call
+            // 4-Tile Quick Actions Strip with custom 3D stickers
             item {
                 Spacer(Modifier.height(14.dp))
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 16.dp),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                        .padding(horizontal = 14.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    QuickActionCard(
-                        title = stringResource(R.string.quick_upload_rx),
-                        subtitle = stringResource(R.string.quick_upload_rx_sub),
-                        icon = Icons.Rounded.Description,
-                        bgColor = CoralSoft,
-                        accentColor = CoralPrimary,
+                    StickerQuickTile(
+                        title = "Add Rx",
+                        stickerRes = R.drawable.sticker_rx_checklist,
+                        bgColor = Color(0xFFEFF6FF),
                         onClick = onOpenPrescription,
-                        modifier = Modifier
-                            .weight(1f)
-                            .testTag("quick_add_rx")
+                        modifier = Modifier.weight(1f).testTag("quick_add_rx")
                     )
-                    QuickActionCard(
-                        title = stringResource(R.string.quick_order_call),
-                        subtitle = stringResource(R.string.quick_order_call_sub),
-                        icon = Icons.Rounded.Call,
-                        bgColor = EmeraldSoft,
-                        accentColor = EmeraldSavings,
+                    StickerQuickTile(
+                        title = "Scan & Order",
+                        stickerRes = R.drawable.sticker_scan_order,
+                        bgColor = Color(0xFFF5F3FF),
+                        onClick = onOpenPrescription,
+                        modifier = Modifier.weight(1f).testTag("quick_scan_order")
+                    )
+                    StickerQuickTile(
+                        title = "Need Help?",
+                        stickerRes = R.drawable.sticker_support,
+                        bgColor = Color(0xFFECFDF5),
                         onClick = {
                             val dial = Intent(Intent.ACTION_DIAL, Uri.parse("tel:18001234567"))
                             runCatching { context.startActivity(dial) }
                         },
-                        modifier = Modifier
-                            .weight(1f)
-                            .testTag("quick_order_call")
+                        modifier = Modifier.weight(1f).testTag("quick_order_call")
                     )
+                    StickerQuickTile(
+                        title = "Reminder",
+                        stickerRes = R.drawable.sticker_reminder,
+                        bgColor = Color(0xFFFFF1F2),
+                        onClick = { showReminderSheet = true },
+                        modifier = Modifier.weight(1f).testTag("quick_reminder")
+                    )
+                }
+            }
+
+            // 3D Trust Badge Strip
+            item {
+                Spacer(Modifier.height(12.dp))
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    TrustStickerChip(R.drawable.sticker_genuine_badge, "100% Genuine", Modifier.weight(1f))
+                    TrustStickerChip(R.drawable.sticker_health_shield, "Verified Safe", Modifier.weight(1f))
+                    TrustStickerChip(R.drawable.sticker_fast_delivery, "Fast 2 Hr", Modifier.weight(1f))
                 }
             }
 
@@ -458,53 +485,31 @@ fun HomeScreen(
                     modifier = Modifier.fillMaxWidth()
                 ) { page ->
                     when (page) {
-                        0 -> PromoImageBanner(
-                            imageRes = R.drawable.img_promo_vitamins,
-                            tag = "WELLNESS SALE",
-                            title = "Daily Vitamins & Immunity",
-                            subtitle = "Up to 35% off Omega-3 & Calcium",
+                        0 -> StickerPromoBanner(
+                            stickerRes = R.drawable.sticker_free_delivery,
+                            tag = "EXPRESS SHIPPING",
+                            title = "Free Delivery",
+                            subtitle = "Zero fee on orders above ₹499 or with Edge",
+                            colors = listOf(Color(0xFF0F2C6B), Color(0xFF1D4ED8)),
+                            onClick = onOpenCart
+                        )
+                        1 -> StickerPromoBanner(
+                            stickerRes = R.drawable.sticker_family_care,
+                            tag = "FAMILY CARE",
+                            title = "Complete Family Wellness",
+                            subtitle = "Baby, mom & daily immunity essentials",
+                            colors = listOf(Color(0xFFFFEFF4), Color(0xFFFFD8E4)),
                             darkText = true,
-                            onClick = { onOpenCategory("personal_care", "Personal Care") }
+                            onClick = { onOpenCategory("baby_mom", "Baby & Mom Care") }
                         )
-                        1 -> PromoImageBanner(
-                            imageRes = R.drawable.img_promo_diabetes,
-                            tag = "CHRONIC CARE",
-                            title = "Diabetes & Heart Care",
-                            subtitle = "Smart glucometers & monthly refills",
-                            darkText = false,
-                            onClick = { onOpenCategory("diabetes_heart", "Diabetes & Heart") }
+                        else -> StickerPromoBanner(
+                            stickerRes = R.drawable.sticker_save_more,
+                            tag = "CODE: FIRST20",
+                            title = "Save More Every Order",
+                            subtitle = "Compare salts & unlock extra 20% off",
+                            colors = listOf(RoyalPurple, Color(0xFF5B21B6)),
+                            onClick = onOpenSubstitute
                         )
-                        else -> Box(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .aspectRatio(16f / 7.8f)
-                                .clip(RoundedCornerShape(20.dp))
-                                .background(
-                                    Brush.linearGradient(listOf(DeepNavy, Color(0xFF283A73)))
-                                )
-                                .clickable(onClick = onOpenSubstitute)
-                                .padding(18.dp)
-                        ) {
-                            Column(verticalArrangement = Arrangement.Center, modifier = Modifier.fillMaxSize()) {
-                                Text(
-                                    "CODE: FIRST20",
-                                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                    color = CoralBlush
-                                )
-                                Spacer(Modifier.height(4.dp))
-                                Text(
-                                    "Extra 20% Off + Free Delivery",
-                                    style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.ExtraBold),
-                                    color = Color.White
-                                )
-                                Spacer(Modifier.height(4.dp))
-                                Text(
-                                    "Valid on orders above ₹199 • Demo promo",
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = Color.White.copy(alpha = 0.8f)
-                                )
-                            }
-                        }
                     }
                 }
                 Spacer(Modifier.height(8.dp))
@@ -586,6 +591,7 @@ fun HomeScreen(
                         title = "Top Substitute Savings",
                         actionLabel = "Compare All",
                         onAction = onOpenSubstitute,
+                        badgeStickerRes = R.drawable.sticker_compare_save,
                         testTag = "home_compare_all"
                     )
                     Spacer(Modifier.height(10.dp))
@@ -666,8 +672,9 @@ fun HomeScreen(
             item {
                 Spacer(Modifier.height(20.dp))
                 SectionHeader(
-                    title = "Popular Medicines & Care",
+                    title = "Popular Medicines",
                     actionLabel = "All Items",
+                    badgeStickerRes = R.drawable.sticker_best_seller,
                     onAction = { onOpenCategory("", "All Medicines") }
                 )
                 Spacer(Modifier.height(10.dp))
@@ -836,76 +843,181 @@ fun HomeScreen(
             }
         }
     }
+
+    if (showReminderSheet) {
+        var newMed by remember { mutableStateOf("") }
+        var newTime by remember { mutableStateOf("08:00 AM") }
+        ModalBottomSheet(onDismissRequest = { showReminderSheet = false }) {
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Image(
+                        painter = painterResource(id = R.drawable.sticker_reminder),
+                        contentDescription = "Medicine reminder",
+                        modifier = Modifier.size(52.dp)
+                    )
+                    Column {
+                        Text("Medicine Reminders", style = MaterialTheme.typography.titleLarge, color = DeepNavy)
+                        Text("Saved locally on this device", style = MaterialTheme.typography.bodySmall, color = NavyMuted)
+                    }
+                }
+                androidx.compose.material3.OutlinedTextField(
+                    value = newMed,
+                    onValueChange = { newMed = it },
+                    label = { Text("Medicine name") },
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth()
+                )
+                androidx.compose.material3.OutlinedTextField(
+                    value = newTime,
+                    onValueChange = { newTime = it },
+                    label = { Text("Time (e.g. 09:00 PM)") },
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth()
+                )
+                Button(
+                    onClick = {
+                        if (newMed.isNotBlank()) {
+                            savedReminders = savedReminders + "${newMed.trim()} • ${newTime.trim()}"
+                            newMed = ""
+                        }
+                    },
+                    modifier = Modifier.fillMaxWidth().height(48.dp),
+                    colors = ButtonDefaults.buttonColors(containerColor = CoralPrimary),
+                    shape = RoundedCornerShape(12.dp)
+                ) { Text("Add Reminder") }
+                savedReminders.forEach { item ->
+                    Surface(
+                        color = EmeraldSoft,
+                        shape = RoundedCornerShape(12.dp),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(item, style = MaterialTheme.typography.bodyMedium, color = DeepNavy, modifier = Modifier.weight(1f))
+                            TextButton(onClick = { savedReminders = savedReminders - item }) {
+                                Text("Remove", color = CoralPrimary)
+                            }
+                        }
+                    }
+                }
+                Spacer(Modifier.height(16.dp))
+            }
+        }
+    }
 }
 
 @Composable
-private fun QuickActionCard(
+private fun StickerQuickTile(
     title: String,
-    subtitle: String,
-    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    stickerRes: Int,
     bgColor: Color,
-    accentColor: Color,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Box(
         modifier = modifier
-            .clip(RoundedCornerShape(18.dp))
+            .clip(RoundedCornerShape(16.dp))
             .background(Color(0xFFDDE3EF))
             .padding(bottom = 3.dp)
     ) {
         Surface(
             modifier = Modifier
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(18.dp))
+                .clip(RoundedCornerShape(16.dp))
                 .clickable(onClick = onClick),
-            shape = RoundedCornerShape(18.dp),
+            shape = RoundedCornerShape(16.dp),
             color = SurfaceWhite,
             border = BorderStroke(1.dp, Color.White),
-            shadowElevation = 4.dp
+            shadowElevation = 3.dp
         ) {
-        Row(
-            modifier = Modifier.padding(12.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Box(
-                modifier = Modifier
-                    .size(44.dp)
-                    .clip(RoundedCornerShape(12.dp))
-                    .background(bgColor),
-                contentAlignment = Alignment.Center
+            Column(
+                modifier = Modifier.padding(horizontal = 4.dp, vertical = 8.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                Icon(icon, contentDescription = title, tint = accentColor, modifier = Modifier.size(22.dp))
-            }
-            Spacer(Modifier.width(10.dp))
-            Column {
+                Box(
+                    modifier = Modifier
+                        .size(54.dp)
+                        .clip(RoundedCornerShape(14.dp))
+                        .background(bgColor),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Image(
+                        painter = painterResource(id = stickerRes),
+                        contentDescription = title,
+                        contentScale = ContentScale.Fit,
+                        modifier = Modifier.size(48.dp)
+                    )
+                }
+                Spacer(Modifier.height(5.dp))
                 Text(
-                    title,
-                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                    text = title,
+                    style = MaterialTheme.typography.labelSmall.copy(
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 10.sp
+                    ),
                     color = DeepNavy,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-                Text(
-                    subtitle,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = NavyMuted,
+                    textAlign = TextAlign.Center,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
             }
-        }
         }
     }
 }
 
 @Composable
-private fun PromoImageBanner(
-    imageRes: Int,
+private fun TrustStickerChip(
+    stickerRes: Int,
+    label: String,
+    modifier: Modifier = Modifier,
+) {
+    Surface(
+        modifier = modifier,
+        shape = RoundedCornerShape(12.dp),
+        color = SurfaceWhite,
+        border = BorderStroke(1.dp, OutlineLight),
+        shadowElevation = 1.dp
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 6.dp, vertical = 6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.Center
+        ) {
+            Image(
+                painter = painterResource(id = stickerRes),
+                contentDescription = label,
+                contentScale = ContentScale.Fit,
+                modifier = Modifier.size(28.dp)
+            )
+            Spacer(Modifier.width(4.dp))
+            Text(
+                text = label,
+                style = MaterialTheme.typography.labelSmall.copy(
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 9.sp
+                ),
+                color = DeepNavy,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+    }
+}
+
+@Composable
+private fun StickerPromoBanner(
+    stickerRes: Int,
     tag: String,
     title: String,
     subtitle: String,
-    darkText: Boolean,
+    colors: List<Color>,
+    darkText: Boolean = false,
     onClick: () -> Unit,
 ) {
     Box(
@@ -913,51 +1025,40 @@ private fun PromoImageBanner(
             .fillMaxWidth()
             .aspectRatio(16f / 7.8f)
             .clip(RoundedCornerShape(20.dp))
+            .background(Brush.linearGradient(colors))
             .clickable(onClick = onClick)
+            .padding(horizontal = 16.dp, vertical = 14.dp)
     ) {
         Image(
-            painter = painterResource(id = imageRes),
+            painter = painterResource(id = stickerRes),
             contentDescription = title,
-            contentScale = ContentScale.Crop,
-            modifier = Modifier.fillMaxSize()
-        )
-        Box(
+            contentScale = ContentScale.Fit,
             modifier = Modifier
-                .fillMaxSize()
-                .background(
-                    Brush.horizontalGradient(
-                        colors = if (darkText) {
-                            listOf(Color(0xFFFFF5F6).copy(alpha = 0.96f), Color(0xFFFFF5F6).copy(alpha = 0.3f), Color.Transparent)
-                        } else {
-                            listOf(RoyalPurple.copy(alpha = 0.94f), RoyalPurple.copy(alpha = 0.4f), Color.Transparent)
-                        }
-                    )
-                )
+                .align(Alignment.CenterEnd)
+                .size(124.dp)
         )
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(18.dp),
+                .padding(end = 110.dp),
             verticalArrangement = Arrangement.Center
         ) {
             Text(
                 text = tag,
                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                color = if (darkText) CoralPrimary else Color(0xFFDDD6FE)
+                color = if (darkText) CoralPrimary else Color(0xFFFDE68A)
             )
             Spacer(Modifier.height(4.dp))
             Text(
                 text = title,
                 style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.ExtraBold),
-                color = if (darkText) DeepNavy else Color.White,
-                modifier = Modifier.fillMaxWidth(0.62f)
+                color = if (darkText) DeepNavy else Color.White
             )
             Spacer(Modifier.height(4.dp))
             Text(
                 text = subtitle,
                 style = MaterialTheme.typography.bodySmall,
-                color = if (darkText) NavyMuted else Color.White.copy(alpha = 0.85f),
-                modifier = Modifier.fillMaxWidth(0.62f)
+                color = if (darkText) NavyMuted else Color.White.copy(alpha = 0.88f)
             )
         }
     }
@@ -968,6 +1069,7 @@ private fun SectionHeader(
     title: String,
     actionLabel: String,
     onAction: () -> Unit,
+    badgeStickerRes: Int? = null,
     testTag: String? = null,
 ) {
     Row(
@@ -977,11 +1079,21 @@ private fun SectionHeader(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
-        Text(
-            text = title,
-            style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.ExtraBold),
-            color = DeepNavy
-        )
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            if (badgeStickerRes != null) {
+                Image(
+                    painter = painterResource(id = badgeStickerRes),
+                    contentDescription = null,
+                    contentScale = ContentScale.Fit,
+                    modifier = Modifier.size(32.dp)
+                )
+            }
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.ExtraBold),
+                color = DeepNavy
+            )
+        }
         TextButton(
             onClick = onAction,
             modifier = if (testTag != null) Modifier.testTag(testTag) else Modifier

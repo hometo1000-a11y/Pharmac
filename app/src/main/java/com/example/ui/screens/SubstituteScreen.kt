@@ -150,28 +150,36 @@ fun SubstituteScreen(
                 )
             }
 
-            // Doctor Banner
+            // Doctor & Compare Banner
             item {
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(148.dp)
+                        .height(156.dp)
                         .clip(RoundedCornerShape(20.dp))
+                        .background(
+                            Brush.linearGradient(
+                                listOf(Color(0xFFFFF2F4), Color(0xFFEAF3FF))
+                            )
+                        )
                 ) {
                     Image(
-                        painter = painterResource(id = R.drawable.img_hero_doctor),
+                        painter = painterResource(id = R.drawable.sticker_doctor),
                         contentDescription = "Doctor explaining same composition substitutes",
-                        contentScale = ContentScale.Crop,
-                        modifier = Modifier.fillMaxSize()
-                    )
-                    Box(
+                        contentScale = ContentScale.Fit,
                         modifier = Modifier
-                            .fillMaxSize()
-                            .background(
-                                Brush.horizontalGradient(
-                                    listOf(CoralSoft.copy(alpha = 0.96f), CoralBlush.copy(alpha = 0.65f), Color.Transparent)
-                                )
-                            )
+                            .align(Alignment.BottomEnd)
+                            .padding(end = 6.dp)
+                            .size(140.dp)
+                    )
+                    Image(
+                        painter = painterResource(id = R.drawable.sticker_compare_save),
+                        contentDescription = "Compare and save",
+                        contentScale = ContentScale.Fit,
+                        modifier = Modifier
+                            .align(Alignment.TopEnd)
+                            .padding(top = 6.dp, end = 104.dp)
+                            .size(64.dp)
                     )
                     Column(
                         modifier = Modifier

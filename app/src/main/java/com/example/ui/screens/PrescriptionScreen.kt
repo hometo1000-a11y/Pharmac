@@ -184,22 +184,37 @@ fun PrescriptionScreen(
                     }
                 }
 
-                // 3D Pharmacist Illustration
+                // 3D Rx & Doctor Illustration
                 item {
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(190.dp)
+                            .height(176.dp)
                             .clip(RoundedCornerShape(22.dp))
-                            .background(Color(0xFFFDF8F9)),
+                            .background(
+                                androidx.compose.ui.graphics.Brush.linearGradient(
+                                    listOf(Color(0xFFEFF6FF), Color(0xFFFFF1F2))
+                                )
+                            ),
                         contentAlignment = Alignment.Center
                     ) {
-                        Image(
-                            painter = painterResource(id = R.drawable.img_pharmacist_rx),
-                            contentDescription = "Licensed pharmacist reviewing prescription",
-                            contentScale = ContentScale.Fit,
-                            modifier = Modifier.fillMaxSize()
-                        )
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(12.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Image(
+                                painter = painterResource(id = R.drawable.sticker_rx_checklist),
+                                contentDescription = "Verified prescription checklist",
+                                contentScale = ContentScale.Fit,
+                                modifier = Modifier.size(136.dp)
+                            )
+                            Image(
+                                painter = painterResource(id = R.drawable.sticker_doctor),
+                                contentDescription = "Licensed pharmacist reviewing prescription",
+                                contentScale = ContentScale.Fit,
+                                modifier = Modifier.size(144.dp)
+                            )
+                        }
                     }
                 }
 

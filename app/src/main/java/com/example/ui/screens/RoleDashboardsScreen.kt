@@ -3,6 +3,7 @@ package com.example.ui.screens
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -55,9 +56,12 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.R
 import com.example.data.local.CouponEntity
 import com.example.data.local.MedicineEntity
 import com.example.data.local.OrderEntity
@@ -406,9 +410,23 @@ fun PharmacistDashboardScreen(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Column {
-                Text("Pharmacist Desk", style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.ExtraBold), color = AdminTextPrimary)
-                Text("${prescriptions.count { it.status == "Pending Review" }} pending verification", style = MaterialTheme.typography.bodySmall, color = AdminTextSecondary)
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Surface(
+                    shape = RoundedCornerShape(12.dp),
+                    color = Color.White,
+                    modifier = Modifier.size(44.dp)
+                ) {
+                    Image(
+                        painter = painterResource(R.drawable.sticker_doctor),
+                        contentDescription = "Pharmacist",
+                        modifier = Modifier.padding(4.dp),
+                        contentScale = ContentScale.Fit
+                    )
+                }
+                Column {
+                    Text("Pharmacist Desk", style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.ExtraBold), color = AdminTextPrimary)
+                    Text("${prescriptions.count { it.status == "Pending Review" }} pending verification", style = MaterialTheme.typography.bodySmall, color = AdminTextSecondary)
+                }
             }
             OutlinedButton(onClick = onExitToCustomer, border = BorderStroke(1.dp, AdminBorder)) {
                 Text("Exit", color = AdminTextPrimary)
@@ -464,8 +482,19 @@ fun DeliveryDashboardScreen(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Icon(Icons.Rounded.LocalShipping, contentDescription = null, tint = AdminCyan)
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Surface(
+                    shape = RoundedCornerShape(12.dp),
+                    color = Color.White,
+                    modifier = Modifier.size(44.dp)
+                ) {
+                    Image(
+                        painter = painterResource(R.drawable.sticker_delivery_rider),
+                        contentDescription = "Delivery Partner",
+                        modifier = Modifier.padding(4.dp),
+                        contentScale = ContentScale.Fit
+                    )
+                }
                 Column {
                     Text("Delivery Partner", style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.ExtraBold), color = AdminTextPrimary)
                     Text("${orders.count { it.status != "Delivered" }} active drops", style = MaterialTheme.typography.bodySmall, color = AdminTextSecondary)
