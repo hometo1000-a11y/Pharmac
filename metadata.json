@@ -1,0 +1,6 @@
+{
+  "name": "PremiumRx",
+  "description": "Online pharmacy app for medicine shopping, prescription uploads, salt substitute comparisons, orders, wallet, and admin dashboards.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

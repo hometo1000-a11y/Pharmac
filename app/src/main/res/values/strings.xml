@@ -1,0 +1,36 @@
+<resources>
+    <string name="app_name">PremiumRx</string>
+    <string name="delivery_label">Delivering to</string>
+    <string name="default_location">Indiranagar, Bengaluru • 560038</string>
+    <string name="default_eta">Express 2 hrs</string>
+    <string name="search_hint">Search medicines, salts, or brands…</string>
+    <string name="hero_badge">SAME SALT • SAME STRENGTH</string>
+    <string name="hero_title">Switch to Branded Substitutes</string>
+    <string name="hero_subtitle">Save up to 60% with verified alternatives reviewed by licensed pharmacists.</string>
+    <string name="hero_cta">Compare Now</string>
+    <string name="quick_upload_rx">Add Prescription</string>
+    <string name="quick_upload_rx_sub">Upload photo or PDF</string>
+    <string name="quick_order_call">Order Via Call</string>
+    <string name="quick_order_call_sub">Free pharmacist help</string>
+    <string name="rx_heading">Upload Your Prescription</string>
+    <string name="rx_subtitle">Our licensed pharmacists will help prepare your cart quickly and safely.</string>
+    <string name="rx_step_1_title">Submit Your Prescription</string>
+    <string name="rx_step_1_desc">Upload a clear photo, gallery image, or PDF of your doctor\'s prescription.</string>
+    <string name="rx_step_2_title">Pharmacist Prepares Your Cart</string>
+    <string name="rx_step_2_desc">A registered pharmacist reviews medicines and suggests equivalent options where approved.</string>
+    <string name="rx_step_3_title">Place Your COD/Prepaid Order</string>
+    <string name="rx_step_3_desc">Confirm quantities, apply wallet rewards, and choose your preferred payment method.</string>
+    <string name="rx_disclaimer">Demo mode: prescriptions are stored locally on this device for preview. No live pharmacist review is connected.</string>
+    <string name="substitute_disclaimer">Clinical notice: only switch to a substitute after pharmacist review and doctor approval where required.</string>
+    <string name="demo_payment_notice">Demo Checkout: no real payment is charged and orders are saved locally in this app.</string>
+    <string name="shop_by_category">Shop by Category</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_wallet">Wallet</string>
+    <string name="nav_orders">Orders</string>
+    <string name="nav_refer">Refer</string>
+    <string name="nav_edge">Edge</string>
+    <string name="role_customer">Customer App</string>
+    <string name="role_admin">Admin Panel</string>
+    <string name="role_pharmacist">Pharmacist Desk</string>
+    <string name="role_delivery">Delivery Partner</string>
+</resources>
