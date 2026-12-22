@@ -87,24 +87,48 @@ fun PremiumRxLogo(modifier: Modifier = Modifier, lightText: Boolean = false) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        Image(
-            painter = painterResource(id = R.drawable.img_app_logo),
-            contentDescription = "MediCare+ app logo",
-            contentScale = ContentScale.Fit,
-            modifier = Modifier
-                .size(38.dp)
-                .clip(RoundedCornerShape(10.dp))
-        )
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                text = "Medi",
-                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.ExtraBold),
-                color = if (lightText) Color.White else DeepNavy
+        Surface(
+            shape = RoundedCornerShape(12.dp),
+            color = Color.White,
+            border = if (lightText) BorderStroke(1.dp, Color.White.copy(alpha = 0.25f)) else BorderStroke(1.dp, OutlineLight),
+            shadowElevation = if (lightText) 0.dp else 1.dp
+        ) {
+            Image(
+                painter = painterResource(id = R.drawable.img_app_logo),
+                contentDescription = "Pharmivo app logo",
+                contentScale = ContentScale.Fit,
+                modifier = Modifier
+                    .size(40.dp)
+                    .padding(2.dp)
             )
+        }
+        Column {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    text = "PHARMI",
+                    style = MaterialTheme.typography.titleMedium.copy(
+                        fontWeight = FontWeight.ExtraBold,
+                        letterSpacing = 0.4.sp
+                    ),
+                    color = if (lightText) Color.White else Color(0xFF00459B)
+                )
+                Text(
+                    text = "VO",
+                    style = MaterialTheme.typography.titleMedium.copy(
+                        fontWeight = FontWeight.ExtraBold,
+                        letterSpacing = 0.4.sp
+                    ),
+                    color = Color(0xFF009B6A)
+                )
+            }
             Text(
-                text = "Care+",
-                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.ExtraBold),
-                color = CoralPrimary
+                text = "Your Medicines. Our Priority.",
+                style = MaterialTheme.typography.labelSmall.copy(
+                    fontSize = 9.sp,
+                    fontWeight = FontWeight.Medium
+                ),
+                color = if (lightText) Color.White.copy(alpha = 0.78f) else NavyMuted,
+                maxLines = 1
             )
         }
     }

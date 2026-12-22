@@ -35,6 +35,7 @@ import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material.icons.rounded.AdminPanelSettings
 import androidx.compose.material.icons.rounded.Call
 import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.CompareArrows
 import androidx.compose.material.icons.rounded.Description
 import androidx.compose.material.icons.rounded.KeyboardArrowDown
@@ -56,10 +57,14 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+import kotlinx.coroutines.delay
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -128,8 +133,108 @@ fun HomeScreen(
     var showProfileSheet by remember { mutableStateOf(false) }
     var showNotifSheet by remember { mutableStateOf(false) }
     var showReminderSheet by remember { mutableStateOf(false) }
+    var previewBanner by remember { mutableStateOf<HeroBannerItem?>(null) }
     var savedReminders by remember {
         mutableStateOf(listOf("Dolo-650 • 08:00 AM (Daily)", "Melmet SR 500 • 09:00 PM (After Dinner)"))
+    }
+
+    val heroBanners = remember {
+        listOf(
+            HeroBannerItem(
+                imageRes = R.drawable.hero_doctor_recover,
+                badge = "DOCTOR RECOMMENDED",
+                title = "Recover Faster with Daily Nutrition",
+                subtitle = "Immunity, energy, bone & heart wellness",
+                ctaLabel = "Explore Vitamins",
+                contentScale = ContentScale.Fit,
+                bgColor = Color(0xFFF3F8FF),
+                categoryId = "vitamins",
+                categoryTitle = "Vitamins & Supplements"
+            ),
+            HeroBannerItem(
+                imageRes = R.drawable.hero_complete_nutrition,
+                badge = "MEN & WOMEN",
+                title = "Complete Nutrition for Healthier You",
+                subtitle = "Balanced daily multivitamin & mineral care",
+                ctaLabel = "Shop Wellness",
+                contentScale = ContentScale.Fit,
+                bgColor = Color(0xFFEFF6FF),
+                categoryId = "vitamins",
+                categoryTitle = "Vitamins & Supplements"
+            ),
+            HeroBannerItem(
+                imageRes = R.drawable.hero_women_multivitamin,
+                badge = "WOMEN'S DAILY",
+                title = "Daily Multivitamin & Glow Support",
+                subtitle = "Skin, hair, nails, bones & hormonal balance",
+                ctaLabel = "View Range",
+                contentScale = ContentScale.Fit,
+                bgColor = Color(0xFFFFF1F6),
+                categoryId = "baby_mom",
+                categoryTitle = "Baby & Mom Care"
+            ),
+            HeroBannerItem(
+                imageRes = R.drawable.hero_franchise_india,
+                badge = "PAN INDIA NETWORK",
+                title = "Pharmivo Healthcare Distribution",
+                subtitle = "Trusted quality & fast doorstep supply",
+                ctaLabel = "Browse Catalog",
+                contentScale = ContentScale.Fit,
+                bgColor = Color(0xFFF0F9FF),
+                categoryId = "",
+                categoryTitle = "All Medicines"
+            ),
+            HeroBannerItem(
+                imageRes = R.drawable.hero_men_multivitamin,
+                badge = "FITNESS & ENERGY",
+                title = "Men Multivitamin & Mineral Formula",
+                subtitle = "Strength, focus, immunity & daily vitality",
+                ctaLabel = "Shop Men Care",
+                contentScale = ContentScale.Fit,
+                bgColor = Color(0xFF0B162C),
+                categoryId = "vitamins",
+                categoryTitle = "Vitamins & Supplements"
+            ),
+            HeroBannerItem(
+                imageRes = R.drawable.hero_max_force,
+                badge = "HERBAL BLEND",
+                title = "Max Force Vitality Capsules",
+                subtitle = "Natural botanical extracts & stamina support",
+                ctaLabel = "View Details",
+                contentScale = ContentScale.Fit,
+                bgColor = Color(0xFFE8F3FF),
+                categoryId = "ayurveda",
+                categoryTitle = "Ayurveda & Herbal"
+            )
+        )
+    }
+
+    val deliveryPartnerBanner = remember {
+        HeroBannerItem(
+            imageRes = R.drawable.hero_delivery_partner,
+            badge = "DELIVERY PARTNER",
+            title = "Safe & Fast Doorstep Delivery",
+            subtitle = "Pharmivo × Xtraazenn Healthcare Express Network",
+            ctaLabel = "Go to Cart",
+            contentScale = ContentScale.Fit,
+            bgColor = Color(0xFFF0F8FF),
+            categoryId = "CART",
+            categoryTitle = "Cart"
+        )
+    }
+
+    val sealPartnerBanner = remember {
+        HeroBannerItem(
+            imageRes = R.drawable.hero_pharmivo_seal,
+            badge = "OFFICIAL PARTNER",
+            title = "Pharmivo × Xtraazenn Healthcare",
+            subtitle = "Affordable medicine delivery at your doorstep",
+            ctaLabel = "Compare Substitutes",
+            contentScale = ContentScale.Fit,
+            bgColor = Color.White,
+            categoryId = "SUBSTITUTE",
+            categoryTitle = "Substitutes"
+        )
     }
 
     val voiceLauncher = rememberLauncherForActivityResult(
@@ -312,105 +417,266 @@ fun HomeScreen(
                 }
             }
 
-            // Hero Promotional Banner (3D elevated plinth with Doctor + 60% OFF stickers)
+            // HERO SECTION: Auto-Scrolling Brand Banner Carousel + Delivery Strip + Partner Seal Spotlight
             item {
                 Spacer(Modifier.height(14.dp))
-                Box(
+                val heroPagerState = rememberPagerState(pageCount = { heroBanners.size })
+
+                LaunchedEffect(heroPagerState.currentPage) {
+                    delay(4200)
+                    val nextPage = (heroPagerState.currentPage + 1) % heroBanners.size
+                    heroPagerState.animateScrollToPage(nextPage)
+                }
+
+                HorizontalPager(
+                    state = heroPagerState,
+                    contentPadding = PaddingValues(horizontal = 16.dp),
+                    pageSpacing = 12.dp,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 16.dp)
-                        .clip(RoundedCornerShape(22.dp))
-                        .background(CoralPrimary.copy(alpha = 0.24f))
-                        .padding(bottom = 4.dp)
-                ) {
+                        .testTag("home_hero_carousel")
+                ) { page ->
+                    val banner = heroBanners[page]
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(198.dp)
                             .clip(RoundedCornerShape(22.dp))
-                            .background(
-                                Brush.linearGradient(
-                                    colors = listOf(Color(0xFFFFF4F6), Color(0xFFFFE4EA), Color(0xFFEAF3FF))
-                                )
-                            )
-                            .clickable(onClick = onOpenSubstitute)
-                            .testTag("home_hero_banner")
+                            .background(Color(0xFFCFD9EC))
+                            .padding(bottom = 4.dp)
                     ) {
-                        Image(
-                            painter = painterResource(id = R.drawable.sticker_doctor),
-                            contentDescription = "Doctor recommending verified branded substitutes",
-                            contentScale = ContentScale.Fit,
+                        Surface(
                             modifier = Modifier
-                                .align(Alignment.BottomEnd)
-                                .padding(end = 4.dp)
-                                .size(168.dp)
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(22.dp))
+                                .clickable { previewBanner = banner }
+                                .testTag("home_hero_banner_$page"),
+                            shape = RoundedCornerShape(22.dp),
+                            color = SurfaceWhite,
+                            border = BorderStroke(1.dp, OutlineLight),
+                            shadowElevation = 3.dp
+                        ) {
+                            Column(modifier = Modifier.fillMaxWidth()) {
+                                Box(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .aspectRatio(16f / 9.8f)
+                                        .background(banner.bgColor),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Image(
+                                        painter = painterResource(id = banner.imageRes),
+                                        contentDescription = banner.title,
+                                        contentScale = banner.contentScale,
+                                        modifier = Modifier.fillMaxSize()
+                                    )
+                                    Surface(
+                                        color = Color(0xFF00459B).copy(alpha = 0.88f),
+                                        shape = RoundedCornerShape(999.dp),
+                                        modifier = Modifier
+                                            .align(Alignment.TopEnd)
+                                            .padding(10.dp)
+                                    ) {
+                                        Text(
+                                            text = "${page + 1}/${heroBanners.size}",
+                                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
+                                            style = MaterialTheme.typography.labelSmall.copy(
+                                                fontWeight = FontWeight.Bold,
+                                                fontSize = 10.sp
+                                            ),
+                                            color = Color.White
+                                        )
+                                    }
+                                }
+                                Row(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .background(SurfaceWhite)
+                                        .padding(horizontal = 14.dp, vertical = 9.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.SpaceBetween
+                                ) {
+                                    Column(modifier = Modifier.weight(1f)) {
+                                        Text(
+                                            text = banner.badge,
+                                            style = MaterialTheme.typography.labelSmall.copy(
+                                                fontWeight = FontWeight.ExtraBold,
+                                                fontSize = 9.sp,
+                                                letterSpacing = 0.5.sp
+                                            ),
+                                            color = Color(0xFF009B6A),
+                                            maxLines = 1
+                                        )
+                                        Text(
+                                            text = banner.title,
+                                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.ExtraBold),
+                                            color = DeepNavy,
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis
+                                        )
+                                    }
+                                    Spacer(Modifier.width(8.dp))
+                                    Surface(
+                                        color = Color(0xFF00459B),
+                                        shape = RoundedCornerShape(10.dp)
+                                    ) {
+                                        Row(
+                                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                                            verticalAlignment = Alignment.CenterVertically,
+                                            horizontalArrangement = Arrangement.spacedBy(4.dp)
+                                        ) {
+                                            Text(
+                                                text = "View",
+                                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                                color = Color.White
+                                            )
+                                            Icon(
+                                                Icons.AutoMirrored.Rounded.ArrowForward,
+                                                contentDescription = null,
+                                                tint = Color.White,
+                                                modifier = Modifier.size(13.dp)
+                                            )
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                Spacer(Modifier.height(8.dp))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.Center,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    repeat(heroBanners.size) { index ->
+                        val active = heroPagerState.currentPage == index
+                        Box(
+                            modifier = Modifier
+                                .padding(horizontal = 3.dp)
+                                .height(6.dp)
+                                .width(if (active) 22.dp else 6.dp)
+                                .clip(CircleShape)
+                                .background(if (active) Color(0xFF00459B) else OutlineLight)
                         )
+                    }
+                }
+
+                // Wide Delivery Partner Hero Banner (exact 3:1 aspect ratio, zero cropping)
+                Spacer(Modifier.height(12.dp))
+                Surface(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp)
+                        .clip(RoundedCornerShape(16.dp))
+                        .clickable { previewBanner = deliveryPartnerBanner }
+                        .testTag("hero_delivery_partner_banner"),
+                    shape = RoundedCornerShape(16.dp),
+                    color = SurfaceWhite,
+                    border = BorderStroke(1.dp, OutlineLight),
+                    shadowElevation = 2.dp
+                ) {
+                    Image(
+                        painter = painterResource(id = R.drawable.hero_delivery_partner),
+                        contentDescription = "Pharmivo and Xtraazenn Delivery Partner Banner",
+                        contentScale = ContentScale.FillWidth,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .aspectRatio(3f)
+                    )
+                }
+
+                // Brand Seal + Featured Wellness Spotlight Strip (all key posters visible at a glance)
+                Spacer(Modifier.height(10.dp))
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    HeroSpotlightTile(
+                        imageRes = R.drawable.hero_pharmivo_seal,
+                        label = "Official Seal",
+                        bgColor = Color.White,
+                        onClick = { previewBanner = sealPartnerBanner },
+                        modifier = Modifier.weight(1f)
+                    )
+                    HeroSpotlightTile(
+                        imageRes = R.drawable.hero_men_multivitamin,
+                        label = "Men Care",
+                        bgColor = Color(0xFF0B162C),
+                        onClick = { previewBanner = heroBanners[4] },
+                        modifier = Modifier.weight(1f)
+                    )
+                    HeroSpotlightTile(
+                        imageRes = R.drawable.hero_women_multivitamin,
+                        label = "Women Care",
+                        bgColor = Color(0xFFFFF1F6),
+                        onClick = { previewBanner = heroBanners[2] },
+                        modifier = Modifier.weight(1f)
+                    )
+                    HeroSpotlightTile(
+                        imageRes = R.drawable.hero_max_force,
+                        label = "Max Force",
+                        bgColor = Color(0xFFE8F3FF),
+                        onClick = { previewBanner = heroBanners[5] },
+                        modifier = Modifier.weight(1f)
+                    )
+                }
+
+                // Compact Substitute Savings Hero Strip (retains 60% off sticker & primary CTA)
+                Spacer(Modifier.height(10.dp))
+                Surface(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp)
+                        .clip(RoundedCornerShape(16.dp))
+                        .clickable(onClick = onOpenSubstitute)
+                        .testTag("hero_compare_cta"),
+                    shape = RoundedCornerShape(16.dp),
+                    color = Color(0xFFFFF2F5),
+                    border = BorderStroke(1.dp, CoralPrimary.copy(alpha = 0.28f))
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 12.dp, vertical = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
                         Image(
                             painter = painterResource(id = R.drawable.sticker_discount_60),
                             contentDescription = "Up to 60 percent off",
                             contentScale = ContentScale.Fit,
-                            modifier = Modifier
-                                .align(Alignment.TopEnd)
-                                .padding(top = 6.dp, end = 10.dp)
-                                .size(74.dp)
+                            modifier = Modifier.size(48.dp)
                         )
-                        Column(
-                            modifier = Modifier
-                                .fillMaxSize()
-                                .padding(18.dp),
-                            verticalArrangement = Arrangement.SpaceBetween
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = stringResource(R.string.hero_title),
+                                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.ExtraBold),
+                                color = DeepNavy,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                            Text(
+                                text = "Same salt, same strength • Save up to 60%",
+                                style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp),
+                                color = NavyMuted,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                        Surface(
+                            color = CoralPrimary,
+                            shape = RoundedCornerShape(10.dp)
                         ) {
-                            Column(modifier = Modifier.fillMaxWidth(0.58f)) {
-                                Surface(
-                                    color = DeepNavy,
-                                    shape = RoundedCornerShape(999.dp)
-                                ) {
-                                    Text(
-                                        text = stringResource(R.string.hero_badge),
-                                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
-                                        style = MaterialTheme.typography.labelSmall.copy(
-                                            fontWeight = FontWeight.Bold,
-                                            fontSize = 9.sp
-                                        ),
-                                        color = Color.White
-                                    )
-                                }
-                                Spacer(Modifier.height(8.dp))
-                                Text(
-                                    text = stringResource(R.string.hero_title),
-                                    style = MaterialTheme.typography.headlineSmall.copy(
-                                        fontWeight = FontWeight.ExtraBold,
-                                        lineHeight = 24.sp
-                                    ),
-                                    color = DeepNavy
-                                )
-                                Spacer(Modifier.height(4.dp))
-                                Text(
-                                    text = "Save up to 60% with pharmacist-reviewed options.",
-                                    style = MaterialTheme.typography.bodySmall.copy(lineHeight = 16.sp),
-                                    color = NavyMuted
-                                )
-                            }
-                            Button(
-                                onClick = onOpenSubstitute,
-                                modifier = Modifier
-                                    .height(48.dp)
-                                    .testTag("hero_compare_cta"),
-                                shape = RoundedCornerShape(12.dp),
-                                colors = ButtonDefaults.buttonColors(containerColor = CoralPrimary),
-                                contentPadding = PaddingValues(horizontal = 16.dp)
-                            ) {
-                                Text(
-                                    stringResource(R.string.hero_cta),
-                                    style = MaterialTheme.typography.labelLarge
-                                )
-                                Spacer(Modifier.width(6.dp))
-                                Icon(
-                                    Icons.AutoMirrored.Rounded.ArrowForward,
-                                    contentDescription = null,
-                                    modifier = Modifier.size(16.dp)
-                                )
-                            }
+                            Text(
+                                text = "Compare",
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 7.dp),
+                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                color = Color.White
+                            )
                         }
                     }
                 }
@@ -908,6 +1174,161 @@ fun HomeScreen(
                 }
                 Spacer(Modifier.height(16.dp))
             }
+        }
+    }
+
+    previewBanner?.let { banner ->
+        Dialog(
+            onDismissRequest = { previewBanner = null },
+            properties = DialogProperties(usePlatformDefaultWidth = false)
+        ) {
+            Surface(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 18.dp),
+                shape = RoundedCornerShape(22.dp),
+                color = SurfaceWhite,
+                shadowElevation = 8.dp
+            ) {
+                Column(modifier = Modifier.fillMaxWidth()) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(start = 16.dp, end = 6.dp, top = 8.dp, bottom = 4.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = banner.badge,
+                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.ExtraBold),
+                                color = Color(0xFF009B6A)
+                            )
+                            Text(
+                                text = banner.title,
+                                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.ExtraBold),
+                                color = DeepNavy,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                        IconButton(onClick = { previewBanner = null }) {
+                            Icon(Icons.Rounded.Close, contentDescription = "Close banner preview", tint = DeepNavy)
+                        }
+                    }
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .background(banner.bgColor)
+                            .padding(vertical = 8.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Image(
+                            painter = painterResource(id = banner.imageRes),
+                            contentDescription = banner.title,
+                            contentScale = ContentScale.Fit,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(320.dp)
+                        )
+                    }
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        Text(
+                            text = banner.subtitle,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = NavyMuted
+                        )
+                        Button(
+                            onClick = {
+                                val target = banner.categoryId
+                                val title = banner.categoryTitle
+                                previewBanner = null
+                                when (target) {
+                                    "CART" -> onOpenCart()
+                                    "SUBSTITUTE" -> onOpenSubstitute()
+                                    else -> onOpenCategory(target, title)
+                                }
+                            },
+                            modifier = Modifier.fillMaxWidth().height(48.dp),
+                            shape = RoundedCornerShape(12.dp),
+                            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF00459B))
+                        ) {
+                            Text(banner.ctaLabel, style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold))
+                            Spacer(Modifier.width(6.dp))
+                            Icon(Icons.AutoMirrored.Rounded.ArrowForward, contentDescription = null, modifier = Modifier.size(16.dp))
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+private data class HeroBannerItem(
+    val imageRes: Int,
+    val badge: String,
+    val title: String,
+    val subtitle: String,
+    val ctaLabel: String,
+    val contentScale: ContentScale,
+    val bgColor: Color,
+    val categoryId: String,
+    val categoryTitle: String,
+)
+
+@Composable
+private fun HeroSpotlightTile(
+    imageRes: Int,
+    label: String,
+    bgColor: Color,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Surface(
+        modifier = modifier
+            .clip(RoundedCornerShape(14.dp))
+            .clickable(onClick = onClick),
+        shape = RoundedCornerShape(14.dp),
+        color = SurfaceWhite,
+        border = BorderStroke(1.dp, OutlineLight),
+        shadowElevation = 2.dp
+    ) {
+        Column(
+            modifier = Modifier.padding(4.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .aspectRatio(1f)
+                    .clip(RoundedCornerShape(10.dp))
+                    .background(bgColor),
+                contentAlignment = Alignment.Center
+            ) {
+                Image(
+                    painter = painterResource(id = imageRes),
+                    contentDescription = label,
+                    contentScale = ContentScale.Fit,
+                    modifier = Modifier.fillMaxSize()
+                )
+            }
+            Spacer(Modifier.height(4.dp))
+            Text(
+                text = label,
+                style = MaterialTheme.typography.labelSmall.copy(
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 9.sp
+                ),
+                color = DeepNavy,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+            Spacer(Modifier.height(2.dp))
         }
     }
 }
